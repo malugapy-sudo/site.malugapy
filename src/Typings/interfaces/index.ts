@@ -49,3 +49,29 @@ export interface ContactFormProps {
 export interface PlanCalculatorDictionary {
   planCalculator?: Record<string, string>
 }
+
+export interface CountryNotice {
+  title: string
+  message: string
+  confirmLabel: string
+}
+
+export interface LanguageOption {
+  label: string
+  flagUrl: string
+  switchLabel: string
+}
+
+export interface LanguageSwitcherProps {
+  currentLang: import("@/middleware").Locale
+  dropUp?: boolean
+  isTransparent?: boolean
+}
+
+export interface LanguageSwitcherViewProps extends Required<LanguageSwitcherProps> {
+  isOpen: boolean
+  notice: CountryNotice | null
+  onToggle: () => void
+  onLanguageChange: (locale: import("@/middleware").Locale) => void
+  onCloseNotice: () => void
+}
